@@ -1,0 +1,18 @@
+# Default parameters. Copy to e.g. configs/experiment_01.yaml to vary them.
+# Code should read parameters from here instead of hard-coding them.
+
+data:
+  raw_path: data/raw/prices.csv   # git-ignored
+  date_column: date
+  price_column: close
+  start_date: "2015-01-01"
+  end_date: "2024-12-31"
+
+returns:
+  method: simple                  # simple | log
+
+risk:
+  confidence_level: 0.99
+  window_days: 250
+
+random_seed: 42

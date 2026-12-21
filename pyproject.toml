@@ -1,0 +1,49 @@
+[project]
+name = "project_name"
+version = "0.1.0"
+description = "<One-line description of the project>"
+readme = "README.md"
+authors = [{ name = "Matteo" }]
+requires-python = ">=3.12"
+dependencies = [
+    "numpy",
+    "pandas",
+]
+
+[dependency-groups]
+dev = [
+    "pytest",
+    "ruff",
+]
+
+[build-system]
+requires = ["uv_build>=0.14.0,<0.15.0"]
+build-backend = "uv_build"
+
+# ---------------------------------------------------------------- ruff
+[tool.ruff]
+line-length = 100
+target-version = "py312"
+src = ["src", "tests"]
+
+[tool.ruff.lint]
+select = [
+    "E",   # pycodestyle errors
+    "W",   # pycodestyle warnings
+    "F",   # pyflakes (unused imports, undefined names)
+    "I",   # isort (import ordering)
+    "B",   # flake8-bugbear (likely bugs)
+    "UP",  # pyupgrade (modern syntax)
+    "N",   # pep8-naming
+    "SIM", # flake8-simplify
+    "NPY", # numpy-specific rules
+    "PD",  # pandas-vet
+]
+
+[tool.ruff.lint.per-file-ignores]
+"notebooks/*" = ["E402"] # imports below cells are fine in notebooks
+
+# ---------------------------------------------------------------- pytest
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-ra"
