@@ -1,0 +1,10 @@
+# Dependabot opens a pull request when a GitHub Action used in .github/workflows/
+# has a new version. Docs: https://docs.github.com/code-security/dependabot
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: weekly
+    commit-message:
+      prefix: ci
